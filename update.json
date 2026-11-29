@@ -1,6 +1,6 @@
 {
-  "versionCode": 111,
+  "versionCode": 112,
   "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/V111/IDRM.MIN.ELIMELETH.L.C.apk",
-  "sha256": "ebaf368ba0b2f44b7623fea3d0320d71aa714c504d7e1f653c3f5607baf12974",
+  "sha256": 417D64DE943297FBEBCF1B8A8886141FC8157590CC0AAA287EEE1472457038A3,
   "notes": "Prueba del sistema de actualizaciones automáticas."
 }
