@@ -1,6 +1,6 @@
 {
   "versionCode": 119,
-  "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/V111/IDRM.MIN.ELIMELETH.L.C.apk",
-  "sha256": "F940A08284BE52970E6AE9F6C86969DA859EFB80E52D54338184FE37D320277B",
-  "notes": "Prueba del sistema de actualizaciones automáticas."
+  "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/V119/IDRM.MIN.ELIMELETH.L.C.apk",
+  "sha256": "f940a08284be52970e6ae9f6c86969da859efb80e52d54338184fe37d320277b",
+  "notes": "Mejoras en la lectura biblica, guardado automatico de apuntes y correcciones de navegacion."
 }
