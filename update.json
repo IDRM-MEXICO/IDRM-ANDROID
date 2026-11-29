@@ -1,6 +1,6 @@
 {
-  "versionCode": 116,
-  "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/V116/IDRM.MIN.ELIMELETH.L.C.apk",
-  "sha256": "5160e528f8e193dd97db3d580d1b21dfeb9c1655d98d598bf2a6ddebdbb1f689",
-  "notes": "Correcciones del himnario y mejoras en el apartado de apuntes."
+  "versionCode": 119,
+  "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/V111/IDRM.MIN.ELIMELETH.L.C.apk",
+  "sha256": "F940A08284BE52970E6AE9F6C86969DA859EFB80E52D54338184FE37D320277B",
+  "notes": "Prueba del sistema de actualizaciones automáticas."
 }
