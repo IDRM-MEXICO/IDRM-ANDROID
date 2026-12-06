@@ -1,6 +1,6 @@
 {
-  "versionCode": 119,
-  "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/V119/IDRM.MIN.ELIMELETH.L.C.apk",
-  "sha256": "f940a08284be52970e6ae9f6c86969da859efb80e52d54338184fe37d320277b",
-  "notes": "Mejoras en la lectura biblica, guardado automatico de apuntes y correcciones de navegacion."
+  "versionCode": 170,
+  "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/V170/IDRM.MIN.ELIMELETH.L.C.apk",
+  "sha256": "35f0a9528ce37487d3a5d16b4845294ed5bcb9f0b57da61cc41e216dcb4827bb",
+  "notes": "¡Paz a vosotros! Nuevo diseño de Santa Biblia, mejoras en apuntes y correcciones del himnario."
 }
