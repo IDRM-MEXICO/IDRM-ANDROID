@@ -1,0 +1,215 @@
+name: IDRM - Actualizar JSON desde Release
+
+'on':
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: idrm-update-json-main
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.repository == 'IDRM-MEXICO/IDRM-ANDROID' && (github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Validar APK y publicar manifiesto
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, re, subprocess, tempfile
+
+          REPO = 'IDRM-MEXICO/IDRM-ANDROID'
+          ASSET = 'IDRM.MIN.ELIMELETH.L.C.apk'
+          CERT = '5ad8460bd6f88e33775037beda286cbece569f2c8b31523bcd09847324f06e37'
+          PACKAGE = 'mx.idrm.cantos'
+          LIMIT = 150 * 1024 * 1024
+          endpoint = f'repos/{REPO}/contents/update.json'
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def command(*args, data=None):
+              return subprocess.run(args, input=data, text=True, check=True, stdout=subprocess.PIPE).stdout
+
+          def api(path):
+              return json.loads(command('gh', 'api', path))
+
+          release = api(f'repos/{REPO}/releases/latest')
+          event = json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+
+          if os.environ['GITHUB_EVENT_NAME'] == 'release' and event['release']['id'] != release['id']:
+              raise SystemExit('El Release publicado no es Latest; no se modifica update.json.')
+
+          require(not release['draft'] and not release['prerelease'], 'Release no estable.')
+
+          tag = release['tag_name']
+          match = re.fullmatch(r'V([1-9][0-9]*)', tag)
+          require(match, 'El tag debe ser V seguido del versionCode, por ejemplo V171.')
+
+          version = int(match.group(1))
+          require(version <= 2100000000, 'VersionCode fuera de rango.')
+
+          assets = [a for a in release['assets'] if a['name'] == ASSET and a['state'] == 'uploaded']
+          require(len(assets) == 1, 'Falta el APK oficial o su nombre es incorrecto.')
+
+          asset = assets[0]
+          url = asset['browser_download_url']
+          expected_url = f'https://github.com/{REPO}/releases/download/{tag}/{ASSET}'
+
+          require(url == expected_url, 'URL de descarga inesperada.')
+          require(0 < asset['size'] <= LIMIT, 'Tamano del APK no permitido.')
+
+          old_file = api(endpoint + '?ref=main')
+          old = json.loads(base64.b64decode(old_file['content']))
+
+          require(type(old['versionCode']) is int, 'JSON existente incorrecto.')
+          require(version >= old['versionCode'], 'No se permiten retrocesos de version.')
+
+          sdk = pathlib.Path(os.environ.get('ANDROID_HOME') or os.environ['ANDROID_SDK_ROOT'])
+
+          builds = [
+              p for p in (sdk / 'build-tools').glob('*')
+              if (p / 'apksigner').is_file()
+              and (p / 'aapt').is_file()
+              and re.fullmatch(r'\d+\.\d+\.\d+', p.name)
+          ]
+
+          require(builds, 'No se encontraron herramientas Android en el runner.')
+
+          tools = max(builds, key=lambda p: tuple(map(int, p.name.split('.'))))
+
+          with tempfile.TemporaryDirectory() as tmp:
+              apk = pathlib.Path(tmp) / 'idrm.apk'
+
+              command(
+                  'curl',
+                  '--fail',
+                  '--silent',
+                  '--show-error',
+                  '--location',
+                  '--proto', '=https',
+                  '--proto-redir', '=https',
+                  '--retry', '3',
+                  '--max-time', '180',
+                  '--max-filesize', str(LIMIT),
+                  '--output', str(apk),
+                  url
+              )
+
+              require(apk.stat().st_size == asset['size'], 'Tamano de descarga no coincide.')
+
+              sha = hashlib.sha256(apk.read_bytes()).hexdigest()
+              digest = asset.get('digest')
+
+              require(not digest or digest.lower() == 'sha256:' + sha, 'SHA-256 no coincide con GitHub.')
+
+              badging = command(str(tools / 'aapt'), 'dump', 'badging', str(apk))
+
+              package = re.search(
+                  r"^package: name='([^']+)' versionCode='([0-9]+)'",
+                  badging,
+                  re.M
+              )
+
+              require(
+                  package and package.group(1) == PACKAGE and int(package.group(2)) == version,
+                  'El paquete o versionCode del APK no coincide con IDRM y el tag.'
+              )
+
+              cert_info = command(
+                  str(tools / 'apksigner'),
+                  'verify',
+                  '--print-certs',
+                  str(apk)
+              )
+
+              certs = re.findall(
+                  r'^Signer #\d+ certificate SHA-256 digest:\s*([a-fA-F0-9]{64})\s*$',
+                  cert_info,
+                  re.M
+              )
+
+              require(
+                  [c.lower() for c in certs] == [CERT],
+                  'El APK no esta firmado con el certificado oficial de IDRM REV170.'
+              )
+
+          if version == old['versionCode']:
+              require(
+                  old['apkUrl'] == url and old['sha256'].lower() == sha,
+                  'No se permite cambiar un APK con version ya anunciada. Usa una revision superior.'
+              )
+
+              print('La revision ya esta publicada correctamente; no hay cambios.')
+              raise SystemExit(0)
+
+          latest = api(f'repos/{REPO}/releases/latest')
+
+          require(
+              latest['id'] == release['id'],
+              'El Release Latest cambio durante la verificacion.'
+          )
+
+          require(
+              any(
+                  a['id'] == asset['id']
+                  and a['size'] == asset['size']
+                  and a.get('digest') == asset.get('digest')
+                  and a['browser_download_url'] == url
+                  and a['state'] == 'uploaded'
+                  for a in latest['assets']
+              ),
+              'El APK publicado cambio durante la verificacion.'
+          )
+
+          notes = (
+              release.get('body')
+              or f'Actualizacion IDRM revision {version}.'
+          ).strip()[:4000]
+
+          manifest = {
+              'versionCode': version,
+              'apkUrl': url,
+              'sha256': sha,
+              'notes': notes
+          }
+
+          content = (
+              json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
+          ).encode('utf-8')
+
+          payload = {
+              'message': f'IDRM: activar actualizacion automatica {tag}',
+              'content': base64.b64encode(content).decode('ascii'),
+              'sha': old_file['sha'],
+              'branch': 'main'
+          }
+
+          result = json.loads(
+              command(
+                  'gh', 'api',
+                  '--method', 'PUT',
+                  endpoint,
+                  '--input', '-',
+                  data=json.dumps(payload)
+              )
+          )
+
+          require(
+              result.get('commit', {}).get('sha'),
+              'No se pudo confirmar el commit.'
+          )
+
+          print(f'Actualizacion {tag} activada. SHA-256: {sha}')
+          PY
