@@ -1,0 +1,1196 @@
+{
+  "especiales": [
+    {
+      "numero": 1,
+      "titulo": "JESUS TE ESTA ESPERANDO",
+      "pagina_pdf": 3
+    },
+    {
+      "numero": 2,
+      "titulo": "LA FE",
+      "pagina_pdf": 4
+    },
+    {
+      "numero": 3,
+      "titulo": "MI ANGUSTIA",
+      "pagina_pdf": 5
+    },
+    {
+      "numero": 4,
+      "titulo": "MI PRIMER AMOR",
+      "pagina_pdf": 7
+    },
+    {
+      "numero": 5,
+      "titulo": "SI YO COMPRENDIERA",
+      "pagina_pdf": 8
+    },
+    {
+      "numero": 6,
+      "titulo": "NO ES EL FIN",
+      "pagina_pdf": 8
+    },
+    {
+      "numero": 7,
+      "titulo": "OYE A CRISTO",
+      "pagina_pdf": 10
+    },
+    {
+      "numero": 8,
+      "titulo": "TENGO UN REFUGIO",
+      "pagina_pdf": 10
+    },
+    {
+      "numero": 9,
+      "titulo": "SALMO 19",
+      "pagina_pdf": 11
+    },
+    {
+      "numero": 10,
+      "titulo": "ASI ES TU MISERICORDIA",
+      "pagina_pdf": 12
+    },
+    {
+      "numero": 11,
+      "titulo": "COMO QUISIERA SEÑOR",
+      "pagina_pdf": 13
+    },
+    {
+      "numero": 12,
+      "titulo": "MI LUZ Y SALVACION",
+      "pagina_pdf": 14
+    },
+    {
+      "numero": 13,
+      "titulo": "RELATO",
+      "pagina_pdf": 15
+    },
+    {
+      "numero": 14,
+      "titulo": "GRANDE ERES",
+      "pagina_pdf": 16
+    },
+    {
+      "numero": 15,
+      "titulo": "VAMOS ADELANTE",
+      "pagina_pdf": 17
+    },
+    {
+      "numero": 16,
+      "titulo": "SOY VALIOSO",
+      "pagina_pdf": 18
+    },
+    {
+      "numero": 17,
+      "titulo": "LA BIBLIA",
+      "pagina_pdf": 19
+    },
+    {
+      "numero": 18,
+      "titulo": "UNA FLOR EN UN JARDIN",
+      "pagina_pdf": 20
+    },
+    {
+      "numero": 19,
+      "titulo": "PELEA LA BUENA",
+      "pagina_pdf": 22
+    },
+    {
+      "numero": 20,
+      "titulo": "MIRANDO LA LUZ DEL SOL",
+      "pagina_pdf": 23
+    },
+    {
+      "numero": 21,
+      "titulo": "EL HIJO PRODIGO",
+      "pagina_pdf": 25
+    },
+    {
+      "numero": 22,
+      "titulo": "PLEGARIA",
+      "pagina_pdf": 26
+    },
+    {
+      "numero": 23,
+      "titulo": "LOS EMBLEMAS DE CRISTO",
+      "pagina_pdf": 28
+    },
+    {
+      "numero": 24,
+      "titulo": "UN VASO DE AGUA",
+      "pagina_pdf": 30
+    },
+    {
+      "numero": 25,
+      "titulo": "VENID A MÍ",
+      "pagina_pdf": 31
+    },
+    {
+      "numero": 26,
+      "titulo": "EL QUE HABITA AL ABRIGO DE DIOS",
+      "pagina_pdf": 32
+    },
+    {
+      "numero": 27,
+      "titulo": "HEMOS DE SER SINCEROS",
+      "pagina_pdf": 33
+    },
+    {
+      "numero": 28,
+      "titulo": "NO TODO EL QUE ME DICE SEÑOR",
+      "pagina_pdf": 34
+    },
+    {
+      "numero": 29,
+      "titulo": "CUAN GRANDE AMOR",
+      "pagina_pdf": 35
+    },
+    {
+      "numero": 30,
+      "titulo": "MI AGREDICIMIENTO",
+      "pagina_pdf": 36
+    },
+    {
+      "numero": 31,
+      "titulo": "DIOS ES TU EXISTENCIA",
+      "pagina_pdf": 36
+    },
+    {
+      "numero": 32,
+      "titulo": "LLENAME DE TI",
+      "pagina_pdf": 38
+    },
+    {
+      "numero": 33,
+      "titulo": "LA FORMULA",
+      "pagina_pdf": 39
+    },
+    {
+      "numero": 34,
+      "titulo": "SALMOS 144:12",
+      "pagina_pdf": 40
+    },
+    {
+      "numero": 35,
+      "titulo": "CORDERO",
+      "pagina_pdf": 42
+    },
+    {
+      "numero": 36,
+      "titulo": "JESUS MI SEÑOR",
+      "pagina_pdf": 43
+    },
+    {
+      "numero": 37,
+      "titulo": "ALLA EN LOS OLIVOS",
+      "pagina_pdf": 44
+    },
+    {
+      "numero": 38,
+      "titulo": "AMARTE SOLO A TI",
+      "pagina_pdf": 46
+    },
+    {
+      "numero": 39,
+      "titulo": "MARCHA CRISTIANO",
+      "pagina_pdf": 46
+    },
+    {
+      "numero": 40,
+      "titulo": "COMO AGRADECER",
+      "pagina_pdf": 48
+    },
+    {
+      "numero": 41,
+      "titulo": "AYER MIRE A UN HOMBRE",
+      "pagina_pdf": 49
+    },
+    {
+      "numero": 42,
+      "titulo": "HOY DEBO CAMBIAR",
+      "pagina_pdf": 50
+    },
+    {
+      "numero": 43,
+      "titulo": "SEÑOR YO TE AGRADEZCO",
+      "pagina_pdf": 51
+    },
+    {
+      "numero": 44,
+      "titulo": "PORQUE PARA MI",
+      "pagina_pdf": 52
+    },
+    {
+      "numero": 45,
+      "titulo": "EL SEÑOR TE GUARDARA",
+      "pagina_pdf": 53
+    },
+    {
+      "numero": 46,
+      "titulo": "TU MALDAD TE CASTIGARA",
+      "pagina_pdf": 54
+    },
+    {
+      "numero": 47,
+      "titulo": "TEN PIEDAD",
+      "pagina_pdf": 55
+    },
+    {
+      "numero": 48,
+      "titulo": "ACUERDATE DE TU CREADOR",
+      "pagina_pdf": 56
+    },
+    {
+      "numero": 49,
+      "titulo": "EL VIVE",
+      "pagina_pdf": 58
+    },
+    {
+      "numero": 50,
+      "titulo": "PROVERBIOS 3",
+      "pagina_pdf": 59
+    },
+    {
+      "numero": 51,
+      "titulo": "LA BODA CRISTIANA",
+      "pagina_pdf": 60
+    },
+    {
+      "numero": 52,
+      "titulo": "UN GRANO DE ARENA",
+      "pagina_pdf": 61
+    },
+    {
+      "numero": 53,
+      "titulo": "TIERRA DE PALESTINA",
+      "pagina_pdf": 62
+    },
+    {
+      "numero": 54,
+      "titulo": "UN DIA CAMINABA",
+      "pagina_pdf": 63
+    },
+    {
+      "numero": 55,
+      "titulo": "MALAQUIAS 4",
+      "pagina_pdf": 64
+    },
+    {
+      "numero": 56,
+      "titulo": "PORQUE EL VIVE",
+      "pagina_pdf": 65
+    },
+    {
+      "numero": 57,
+      "titulo": "FE Y ESPERANZA",
+      "pagina_pdf": 66
+    },
+    {
+      "numero": 58,
+      "titulo": "LA FE MUEVE MONTAÑAS",
+      "pagina_pdf": 67
+    },
+    {
+      "numero": 59,
+      "titulo": "EL CAMINO ES ENTREGARTE A ÉL",
+      "pagina_pdf": 68
+    },
+    {
+      "numero": 60,
+      "titulo": "Al RECORDAR MOMENTOS",
+      "pagina_pdf": 69
+    },
+    {
+      "numero": 61,
+      "titulo": "ERES MI REFUGIO",
+      "pagina_pdf": 70
+    },
+    {
+      "numero": 62,
+      "titulo": "VIVE EN SANTIDAD",
+      "pagina_pdf": 71
+    },
+    {
+      "numero": 63,
+      "titulo": "DIOS ES NUESTRO AMPARO",
+      "pagina_pdf": 72
+    },
+    {
+      "numero": 64,
+      "titulo": "A DIOS SEA LA GLORIA",
+      "pagina_pdf": 73
+    },
+    {
+      "numero": 65,
+      "titulo": "LA JUVENTUD NO ES ETERNA",
+      "pagina_pdf": 74
+    },
+    {
+      "numero": 66,
+      "titulo": "EL REY YA VIENE",
+      "pagina_pdf": 75
+    },
+    {
+      "numero": 67,
+      "titulo": "NO DIGAS QUE DIOS",
+      "pagina_pdf": null
+    },
+    {
+      "numero": 68,
+      "titulo": "JOVENES DE LA IGLESIA",
+      "pagina_pdf": 77
+    },
+    {
+      "numero": 69,
+      "titulo": "VUELVETE HACIA JESÚS",
+      "pagina_pdf": 78
+    },
+    {
+      "numero": 70,
+      "titulo": "ROCA DE MI CORAZÓN",
+      "pagina_pdf": 78
+    },
+    {
+      "numero": 71,
+      "titulo": "PORQUE DE TAL MANERA",
+      "pagina_pdf": 79
+    },
+    {
+      "numero": 72,
+      "titulo": "GRACIAS SEÑOR",
+      "pagina_pdf": 80
+    },
+    {
+      "numero": 73,
+      "titulo": "ERES EL UNICO DIOS",
+      "pagina_pdf": 81
+    },
+    {
+      "numero": 74,
+      "titulo": "EL ENCUENTRO",
+      "pagina_pdf": 82
+    },
+    {
+      "numero": 75,
+      "titulo": "SOLO A TI",
+      "pagina_pdf": 83
+    },
+    {
+      "numero": 76,
+      "titulo": "NO TEMAS",
+      "pagina_pdf": 84
+    },
+    {
+      "numero": 77,
+      "titulo": "MI PENSAMIENTO",
+      "pagina_pdf": 84
+    },
+    {
+      "numero": 78,
+      "titulo": "TOMADO DE LA MANO",
+      "pagina_pdf": 85
+    },
+    {
+      "numero": 79,
+      "titulo": "PAZ Y AMOR",
+      "pagina_pdf": 86
+    },
+    {
+      "numero": 80,
+      "titulo": "AMEMONOS DE CORAZON",
+      "pagina_pdf": 87
+    },
+    {
+      "numero": 81,
+      "titulo": "TE EXALTARE MI DIOS",
+      "pagina_pdf": 87
+    },
+    {
+      "numero": 82,
+      "titulo": "EN LA CRUZ DEL CALVARIO",
+      "pagina_pdf": 88
+    },
+    {
+      "numero": 83,
+      "titulo": "SALMOS 150",
+      "pagina_pdf": 89
+    },
+    {
+      "numero": 84,
+      "titulo": "LEJOS DEL MUNDO",
+      "pagina_pdf": null
+    },
+    {
+      "numero": 85,
+      "titulo": "EL PODER DE TU MIRAR",
+      "pagina_pdf": 91
+    },
+    {
+      "numero": 86,
+      "titulo": "NOBLE SOSTEN",
+      "pagina_pdf": 92
+    },
+    {
+      "numero": 87,
+      "titulo": "EL GENESIS",
+      "pagina_pdf": 93
+    },
+    {
+      "numero": 88,
+      "titulo": "CRISTO VINO A MÍ",
+      "pagina_pdf": 94
+    },
+    {
+      "numero": 89,
+      "titulo": "SALMOS 72",
+      "pagina_pdf": 95
+    },
+    {
+      "numero": 90,
+      "titulo": "AMAR",
+      "pagina_pdf": 95
+    },
+    {
+      "numero": 91,
+      "titulo": "SEÑOR DAME MÁS SABIDURIA",
+      "pagina_pdf": 96
+    },
+    {
+      "numero": 92,
+      "titulo": "LA PUERTA ES CRISTO",
+      "pagina_pdf": 97
+    },
+    {
+      "numero": 93,
+      "titulo": "SOLO MI CORAZÓN",
+      "pagina_pdf": 98
+    },
+    {
+      "numero": 94,
+      "titulo": "ABRE MIS OJOS",
+      "pagina_pdf": 98
+    },
+    {
+      "numero": 95,
+      "titulo": "ALGO ESTA MAL",
+      "pagina_pdf": 99
+    },
+    {
+      "numero": 96,
+      "titulo": "CAMINO DEL CALVARIO",
+      "pagina_pdf": 100
+    },
+    {
+      "numero": 97,
+      "titulo": "SALMOS 63",
+      "pagina_pdf": null
+    },
+    {
+      "numero": 98,
+      "titulo": "AMOR TAN GRANDE",
+      "pagina_pdf": 102
+    },
+    {
+      "numero": 99,
+      "titulo": "CORAZONES EN SANTIDAD",
+      "pagina_pdf": 103
+    },
+    {
+      "numero": 100,
+      "titulo": "YO SOY",
+      "pagina_pdf": 104
+    },
+    {
+      "numero": 101,
+      "titulo": "ES TIEMPO",
+      "pagina_pdf": 105
+    },
+    {
+      "numero": 102,
+      "titulo": "CRISTO PUDO AMARTE",
+      "pagina_pdf": 106
+    },
+    {
+      "numero": 103,
+      "titulo": "COMO EL CIERVO BRAMA",
+      "pagina_pdf": 107
+    },
+    {
+      "numero": 104,
+      "titulo": "SALMOS 134",
+      "pagina_pdf": 108
+    },
+    {
+      "numero": 105,
+      "titulo": "OTRA OPORTUNIDAD",
+      "pagina_pdf": 108
+    },
+    {
+      "numero": 106,
+      "titulo": "NO TEMAS",
+      "pagina_pdf": 110
+    },
+    {
+      "numero": 107,
+      "titulo": "FORTALECIDOS EN DIOS",
+      "pagina_pdf": 111
+    },
+    {
+      "numero": 108,
+      "titulo": "APARTATE DEL MAL",
+      "pagina_pdf": 112
+    },
+    {
+      "numero": 109,
+      "titulo": "DE RODILLAS",
+      "pagina_pdf": 113
+    },
+    {
+      "numero": 110,
+      "titulo": "DIGNO ERES SEÑOR",
+      "pagina_pdf": 114
+    },
+    {
+      "numero": 111,
+      "titulo": "MI PRIMER AMOR",
+      "pagina_pdf": 115
+    },
+    {
+      "numero": 112,
+      "titulo": "TOMA MI VIDA",
+      "pagina_pdf": 116
+    },
+    {
+      "numero": 113,
+      "titulo": "OH CUAN GRANDE  ES TU AMOR",
+      "pagina_pdf": 117
+    },
+    {
+      "numero": 114,
+      "titulo": "CUAN GRANDE ES TU AMOR",
+      "pagina_pdf": 118
+    }
+  ],
+  "estribillos": [
+    {
+      "numero": 1,
+      "titulo": "AL QUE NOS AMO"
+    },
+    {
+      "numero": 2,
+      "titulo": "TRANSFÓRMAME SEÑOR"
+    },
+    {
+      "numero": 3,
+      "titulo": "EN MOMENTOS DE PAZ"
+    },
+    {
+      "numero": 4,
+      "titulo": "CAMBIA MI SER, DIOS"
+    },
+    {
+      "numero": 5,
+      "titulo": "DELANTE DE LA PRESENCIA DE DIOS"
+    },
+    {
+      "numero": 6,
+      "titulo": "REINA YA"
+    },
+    {
+      "numero": 7,
+      "titulo": "ERES DIGNO"
+    },
+    {
+      "numero": 8,
+      "titulo": "MAJESTAD"
+    },
+    {
+      "numero": 9,
+      "titulo": "EL ME HIZO FELIZ"
+    },
+    {
+      "numero": 10,
+      "titulo": "EN TU SANTUARIO"
+    },
+    {
+      "numero": 11,
+      "titulo": "NUTRE MI ALMA"
+    },
+    {
+      "numero": 12,
+      "titulo": "MURIO MI JESUS"
+    },
+    {
+      "numero": 13,
+      "titulo": "PADRE ETERNO"
+    },
+    {
+      "numero": 14,
+      "titulo": "TIERRA SANTA ES DONDE ESTAS"
+    },
+    {
+      "numero": 15,
+      "titulo": "NUESTRO PONTÍFICE"
+    },
+    {
+      "numero": 16,
+      "titulo": "HAZME COMO TU"
+    },
+    {
+      "numero": 17,
+      "titulo": "JESUS, ERES MI SALVADOR"
+    },
+    {
+      "numero": 18,
+      "titulo": "DEJA TU ROSTRO BRILLAR"
+    },
+    {
+      "numero": 19,
+      "titulo": "EL ES FIEL"
+    },
+    {
+      "numero": 20,
+      "titulo": "CRISTO TU ALMA SACIARA"
+    },
+    {
+      "numero": 21,
+      "titulo": "LA FUENTE DE LA SALVACIÓN"
+    },
+    {
+      "numero": 22,
+      "titulo": "CADA DIA CON CRISTO"
+    },
+    {
+      "numero": 23,
+      "titulo": "CADA QUIEN DEBE SABER"
+    },
+    {
+      "numero": 24,
+      "titulo": "SOLAMENTE EN CRISTO"
+    },
+    {
+      "numero": 25,
+      "titulo": "ZAQUEO"
+    },
+    {
+      "numero": 26,
+      "titulo": "DIOS CUIDA DE TI"
+    },
+    {
+      "numero": 27,
+      "titulo": "POR LAS MAÑANAS LAS AVES"
+    },
+    {
+      "numero": 28,
+      "titulo": "HE DECIDIDO SEGUIR A CRISTO"
+    },
+    {
+      "numero": 29,
+      "titulo": "CADA REUNIÓN AVIVA MAS"
+    },
+    {
+      "numero": 30,
+      "titulo": "LA IGLESIA SIGUE CAMINANDO"
+    },
+    {
+      "numero": 31,
+      "titulo": "MIRA AL CORDERO DE DIOS"
+    },
+    {
+      "numero": 32,
+      "titulo": "QUE MI LAMPARA ESTE"
+    },
+    {
+      "numero": 33,
+      "titulo": "CRISTO LLAMA"
+    },
+    {
+      "numero": 34,
+      "titulo": "ALLÁ EN EL MONTE HOREB"
+    },
+    {
+      "numero": 35,
+      "titulo": "ES JESÚS EL MEJOR AMIGO"
+    },
+    {
+      "numero": 36,
+      "titulo": "ADELANTE CON VALOR"
+    },
+    {
+      "numero": 37,
+      "titulo": "DÍA TAN GRANDE NO PUEDO OLVIDAR"
+    },
+    {
+      "numero": 38,
+      "titulo": "CRISTO MURIÓ EN LA CRUZ"
+    },
+    {
+      "numero": 39,
+      "titulo": "LINDA CANCIÓN"
+    },
+    {
+      "numero": 40,
+      "titulo": "NO ME MOVERÉ"
+    },
+    {
+      "numero": 41,
+      "titulo": "¡OH, CUANTO AMO A CRISTO!"
+    },
+    {
+      "numero": 42,
+      "titulo": "VEN A MORAR"
+    },
+    {
+      "numero": 43,
+      "titulo": "CRISTO SACIA MI ALMA"
+    },
+    {
+      "numero": 44,
+      "titulo": "CONFIAD EN JESÚS"
+    },
+    {
+      "numero": 45,
+      "titulo": "CANTA ALEGRÍAS AL SEÑOR"
+    },
+    {
+      "numero": 46,
+      "titulo": "DIOS GRANDE ES TU AMOR"
+    },
+    {
+      "numero": 47,
+      "titulo": "ALELUYA. ALELUYA"
+    },
+    {
+      "numero": 48,
+      "titulo": "ORANDO SIN CESAR, VENCEREMOS"
+    },
+    {
+      "numero": 49,
+      "titulo": "YO QUIERO MAS Y MAS DE CRISTO"
+    },
+    {
+      "numero": 50,
+      "titulo": "CRISTO ESTA JUNTO A MI"
+    },
+    {
+      "numero": 51,
+      "titulo": "SEÑOR AUMÉNTAME LA FE"
+    },
+    {
+      "numero": 52,
+      "titulo": "MIÓ, MIÓ, MIÓ"
+    },
+    {
+      "numero": 53,
+      "titulo": "SI ERES SALVO"
+    },
+    {
+      "numero": 54,
+      "titulo": "AMEN, AMEN, AMEN"
+    },
+    {
+      "numero": 55,
+      "titulo": "BUSCOME"
+    },
+    {
+      "numero": 56,
+      "titulo": "SI EMPEZAMOS A ORAR"
+    },
+    {
+      "numero": 57,
+      "titulo": "TOMA MI MANO"
+    },
+    {
+      "numero": 58,
+      "titulo": "JEHOVÁ DIOS HIZO AL HOMBRE"
+    },
+    {
+      "numero": 59,
+      "titulo": "CUANDO PIENSO EN JESUCRISTO"
+    },
+    {
+      "numero": 60,
+      "titulo": "HE DE CONFIAR EN JESUS"
+    },
+    {
+      "numero": 61,
+      "titulo": "QUITA LA PIEDRA"
+    },
+    {
+      "numero": 62,
+      "titulo": "JUNTOS ANDAMOS MI DIOS Y YO"
+    },
+    {
+      "numero": 63,
+      "titulo": "SU GRANDE AMOR"
+    },
+    {
+      "numero": 64,
+      "titulo": "SIENTO GOZO EN MI SER"
+    },
+    {
+      "numero": 65,
+      "titulo": "ME CUIDARA"
+    },
+    {
+      "numero": 66,
+      "titulo": "HAY VICTORIA"
+    },
+    {
+      "numero": 67,
+      "titulo": "CON SOLO MIRAR HACIA EL"
+    },
+    {
+      "numero": 68,
+      "titulo": "TU VOLUNTAD"
+    },
+    {
+      "numero": 69,
+      "titulo": "ALEGRE MI VOZ"
+    },
+    {
+      "numero": 70,
+      "titulo": "SI LA VICTORIA ES"
+    },
+    {
+      "numero": 71,
+      "titulo": "PERO QUE FELICIDAD"
+    },
+    {
+      "numero": 72,
+      "titulo": "COMO DAVID CANTABA Y ORABA"
+    },
+    {
+      "numero": 73,
+      "titulo": "CRISTO ES EL CAMINO"
+    },
+    {
+      "numero": 74,
+      "titulo": "YO SEÑOR. ME BAUTIZARE"
+    },
+    {
+      "numero": 75,
+      "titulo": "NO RETROCEDERÉ"
+    },
+    {
+      "numero": 76,
+      "titulo": "YO SE QUE CRISTO SIEMPRE ME AYUDARA"
+    },
+    {
+      "numero": 77,
+      "titulo": "QUE DIOS TE GUARDE"
+    },
+    {
+      "numero": 78,
+      "titulo": "CONSTRUYENDO EL TEMPLO"
+    },
+    {
+      "numero": 79,
+      "titulo": "LA OFRENDA DEL SEÑOR"
+    },
+    {
+      "numero": 80,
+      "titulo": "SOY FELIZ CRISTO ME SALVO"
+    },
+    {
+      "numero": 81,
+      "titulo": "CADA DIA MI SEÑOR"
+    },
+    {
+      "numero": 82,
+      "titulo": "SERE FELIZ CUANDO EL VENDRÁ"
+    },
+    {
+      "numero": 83,
+      "titulo": "DIGA PAZ A VOS"
+    },
+    {
+      "numero": 84,
+      "titulo": "EN ESTA REUNION CRISTO ESTA"
+    },
+    {
+      "numero": 85,
+      "titulo": "CREE EN EL SEÑOR JESUCRISTO"
+    },
+    {
+      "numero": 86,
+      "titulo": "UN CANTO EN MI SER"
+    },
+    {
+      "numero": 87,
+      "titulo": "JEHOVÁ. ¿QUIEN ESTARÁ?"
+    },
+    {
+      "numero": 88,
+      "titulo": "SALVO SOY AHORA"
+    },
+    {
+      "numero": 89,
+      "titulo": "BIENVENIDO SEAS"
+    },
+    {
+      "numero": 90,
+      "titulo": "COMO EL REY DAVID"
+    },
+    {
+      "numero": 91,
+      "titulo": "CRISTO ROMPE LAS CADENAS"
+    },
+    {
+      "numero": 92,
+      "titulo": "CRISTO ES MI AMIGO FIEL"
+    },
+    {
+      "numero": 93,
+      "titulo": "ALGUIEN DEL PADRE DEL HOGAR DEJO"
+    },
+    {
+      "numero": 94,
+      "titulo": "FIEL QUIERO SERLE"
+    },
+    {
+      "numero": 95,
+      "titulo": "DEBES ORAR"
+    },
+    {
+      "numero": 96,
+      "titulo": "SOLO CRISTO"
+    },
+    {
+      "numero": 97,
+      "titulo": "SI CREES EN JESUS"
+    },
+    {
+      "numero": 98,
+      "titulo": "CUANTA DICHA ESTAR EN LAS MANOS DE DIOS"
+    },
+    {
+      "numero": 99,
+      "titulo": "TU MISERICORDIA"
+    },
+    {
+      "numero": 100,
+      "titulo": "JESÚS ME PASTOREA"
+    },
+    {
+      "numero": 101,
+      "titulo": "TODO LO QUE RESPIRA"
+    },
+    {
+      "numero": 102,
+      "titulo": "CON LAS MANOS ALZADAS"
+    },
+    {
+      "numero": 103,
+      "titulo": "DIOS, DIOS, DAME TU PAZ"
+    },
+    {
+      "numero": 104,
+      "titulo": "GRACIAS A DIOS"
+    },
+    {
+      "numero": 105,
+      "titulo": "SOMOS UNO EN CRISTO"
+    },
+    {
+      "numero": 106,
+      "titulo": "LA VIDA SIN CRISTO NO TIENE VALOR"
+    },
+    {
+      "numero": 107,
+      "titulo": "GOZO YO TENGO"
+    },
+    {
+      "numero": 108,
+      "titulo": "LA GRACIA DE JESÚS"
+    },
+    {
+      "numero": 109,
+      "titulo": "DAMOS GRACIAS"
+    },
+    {
+      "numero": 110,
+      "titulo": "BRILLAN EN EL SITIO DONDE ESTES"
+    },
+    {
+      "numero": 111,
+      "titulo": "¡OH, QUE PLACER!"
+    },
+    {
+      "numero": 112,
+      "titulo": "NUNCA OLVIDARE"
+    },
+    {
+      "numero": 113,
+      "titulo": "EN EL MUNDO EN QUE VIVIMOS"
+    },
+    {
+      "numero": 114,
+      "titulo": "AMIGO ES JESUS"
+    },
+    {
+      "numero": 115,
+      "titulo": "TENGO UN DIOS"
+    },
+    {
+      "numero": 116,
+      "titulo": "EN LAS OLAS INMENSAS"
+    },
+    {
+      "numero": 117,
+      "titulo": "CRISTO ME ARREPIENTO"
+    },
+    {
+      "numero": 118,
+      "titulo": "¡CUAN BUENO Y CUAN MARAVILLOSO!"
+    },
+    {
+      "numero": 119,
+      "titulo": "TOMA OH DIOS MI HUMILDE ESFUERZO"
+    },
+    {
+      "numero": 120,
+      "titulo": "VENGO A TI, OH SEÑOR"
+    },
+    {
+      "numero": 121,
+      "titulo": "Y MOSTRÓME UN BELLO RÍO"
+    },
+    {
+      "numero": 122,
+      "titulo": "PRONTO JESÚS DESCENDERÁ"
+    },
+    {
+      "numero": 123,
+      "titulo": "LO QUE YO SOY"
+    },
+    {
+      "numero": 124,
+      "titulo": "A TI, OH JEHOVA"
+    },
+    {
+      "numero": 125,
+      "titulo": "OH BUEN PASTOR"
+    },
+    {
+      "numero": 126,
+      "titulo": "NINGUNO TENGA EN POCO TU JUVENTUD"
+    },
+    {
+      "numero": 127,
+      "titulo": "SEAN GRATOS LOS DICHOS DE MI BOCA"
+    },
+    {
+      "numero": 128,
+      "titulo": "¡CUANTO TE AMO, OH DIOS!"
+    },
+    {
+      "numero": 129,
+      "titulo": "EN TI, OH DIOS ESTA NUESTRA FE"
+    },
+    {
+      "numero": 130,
+      "titulo": "UN MILAGRO ENVIA HOY"
+    },
+    {
+      "numero": 131,
+      "titulo": "CANTO CON GOZO"
+    },
+    {
+      "numero": 132,
+      "titulo": "ID Y PREDICAD"
+    },
+    {
+      "numero": 133,
+      "titulo": "FORTALEZA TIENES TU"
+    },
+    {
+      "numero": 134,
+      "titulo": "ESFUÉRZATE Y SE VALIENTE"
+    },
+    {
+      "numero": 135,
+      "titulo": "ECHAD LA HOZ"
+    },
+    {
+      "numero": 136,
+      "titulo": "TENGO A CRISTO EN MI ALMA"
+    },
+    {
+      "numero": 137,
+      "titulo": "VAMOS ADELANTE A LA PERFECCIÓN"
+    },
+    {
+      "numero": 138,
+      "titulo": "DA SU FRUTO A SU TIEMPO"
+    },
+    {
+      "numero": 139,
+      "titulo": "RENOVAROS EN EL ESPÍRITU"
+    },
+    {
+      "numero": 140,
+      "titulo": "MARCHA DE LA F.J.C."
+    },
+    {
+      "numero": 141,
+      "titulo": "TU OPORTUNIDAD ES HOY"
+    },
+    {
+      "numero": 142,
+      "titulo": "GUÍA, SEÑOR, MI VIDA"
+    },
+    {
+      "numero": 143,
+      "titulo": "JESUS ME DA SU LIBERTAD"
+    },
+    {
+      "numero": 144,
+      "titulo": "SOMOS MIEMBROS DE LA F.J.C."
+    },
+    {
+      "numero": 145,
+      "titulo": "UN SACRIFICIO ESPIRITUAL"
+    },
+    {
+      "numero": 146,
+      "titulo": "GRACIAS SEÑOR"
+    },
+    {
+      "numero": 147,
+      "titulo": "OH, SEÑOR Y SALVADOR"
+    },
+    {
+      "numero": 148,
+      "titulo": "SANTO ESPÍRITU"
+    },
+    {
+      "numero": 149,
+      "titulo": "SANTO ESPÍRITU DE DIOS"
+    },
+    {
+      "numero": 150,
+      "titulo": "SI MI HERMANO NO VA"
+    },
+    {
+      "numero": 151,
+      "titulo": "YO TENGO UN DIOS"
+    },
+    {
+      "numero": 152,
+      "titulo": "DIOS LES DA A LAS AVECILLAS"
+    },
+    {
+      "numero": 153,
+      "titulo": "UN PAÍS MUY BONITO"
+    },
+    {
+      "numero": 154,
+      "titulo": "LLEVO MI BIBLIA"
+    },
+    {
+      "numero": 155,
+      "titulo": "DIOS A TODOS DIO"
+    }
+  ]
+}

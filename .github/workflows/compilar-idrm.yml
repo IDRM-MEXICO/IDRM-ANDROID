@@ -1,0 +1,105 @@
+name: IDRM - Compilar y publicar
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar como actualizacion oficial (desmarcado = solo prueba)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: idrm-publicacion
+  cancel-in-progress: false
+jobs:
+  compilar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+      - name: Preparar SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compilar con firma oficial
+        env:
+          KEY_B64: ${{ secrets.IDRM_KEYSTORE_BASE64 }}
+          IDRM_STORE_PASSWORD: ${{ secrets.IDRM_STORE_PASSWORD }}
+          IDRM_KEY_PASSWORD: ${{ secrets.IDRM_KEY_PASSWORD }}
+          IDRM_KEY_ALIAS: idrm
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export IDRM_KEYSTORE_PATH="$RUNNER_TEMP/idrm.p12"
+          trap 'rm -f "$IDRM_KEYSTORE_PATH"' EXIT
+          test -n "$KEY_B64"
+          printf '%s' "$KEY_B64" | base64 --decode > "$IDRM_KEYSTORE_PATH"
+          unset KEY_B64
+          gradle --no-daemon :app:assembleGithubDebug
+      - name: Verificar APK
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp 'app/build/outputs/apk/github/debug/IDRM MIN. ELIMELETH L.C.apk' dist/IDRM.MIN.ELIMELETH.L.C.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --print-certs dist/*.apk > "$RUNNER_TEMP/cert.txt"
+          "$tools/aapt" dump badging dist/*.apk > "$RUNNER_TEMP/badging.txt"
+          python3 - <<'PYVERIFY'
+          import os, pathlib, re
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])
+          certs=re.findall(r'^Signer #\d+ certificate SHA-256 digest:\s*([a-fA-F0-9]{64})\s*$', (p/'cert.txt').read_text(), re.M)
+          assert [c.lower() for c in certs] == ['5ad8460bd6f88e33775037beda286cbece569f2c8b31523bcd09847324f06e37'], 'Firma incorrecta'
+          m=re.search(r"^package: name='mx.idrm.cantos' versionCode='([0-9]+)'", (p/'badging.txt').read_text(), re.M)
+          assert m, 'Paquete incorrecto'
+          pathlib.Path('dist/version.txt').write_text(m.group(1))
+          PYVERIFY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IDRM-verificado
+          path: dist/
+  publicar:
+    needs: compilar
+    if: inputs.publicar == true
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: IDRM-verificado
+          path: dist
+      - name: Publicar release y manifiesto
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYPUBLISH'
+          import base64, hashlib, json, os, pathlib, subprocess
+          def gh(*args, data=None):
+              return subprocess.check_output(['gh', *args], input=data, text=True)
+          repo=os.environ['GH_REPO']; endpoint=f'repos/{repo}/contents/update.json'
+          oldfile=json.loads(gh('api',endpoint+'?ref=main'))
+          old=json.loads(base64.b64decode(oldfile['content']))
+          version=int(pathlib.Path('dist/version.txt').read_text()); tag=f'V{version}'
+          latest=json.loads(gh('api',f'repos/{repo}/releases/latest'))
+          assert version>int(old['versionCode']) and version>int(latest['tag_name'].removeprefix('V')), 'Version no superior'
+          apk=pathlib.Path('dist/IDRM.MIN.ELIMELETH.L.C.apk'); sha=hashlib.sha256(apk.read_bytes()).hexdigest()
+          notes=f'Actualizacion IDRM revision {version}.'
+          gh('release','create',tag,str(apk),'--target',os.environ['GITHUB_SHA'],'--title',tag,'--notes',notes,'--draft')
+          release=json.loads(gh('api',f'repos/{repo}/releases/tags/{tag}'))
+          asset=next(a for a in release['assets'] if a['name']==apk.name)
+          assert asset['size']==apk.stat().st_size and asset.get('digest')=='sha256:'+sha, 'Digest de GitHub incorrecto o ausente; release queda borrador'
+          gh('release','edit',tag,'--draft=false','--latest')
+          manifest={'versionCode':version,'apkUrl':asset['browser_download_url'],'sha256':sha,'notes':notes}
+          payload={'message':f'IDRM: activar {tag}','content':base64.b64encode((json.dumps(manifest,indent=2)+'\n').encode()).decode(),'sha':oldfile['sha'],'branch':'main'}
+          gh('api','--method','PUT',endpoint,'--input','-',data=json.dumps(payload))
+          PYPUBLISH
