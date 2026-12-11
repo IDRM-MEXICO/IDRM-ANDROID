@@ -101,7 +101,7 @@ jobs:
           asset=next(a for a in release['assets'] if a['name']==apk.name)
           assert asset['size']==apk.stat().st_size and asset.get('digest')=='sha256:'+sha, 'Digest de GitHub incorrecto o ausente; release queda borrador'
           gh('release','edit',tag,'--draft=false','--latest')
-          manifest={'versionCode':version,'apkUrl':asset['browser_download_url'],'sha256':sha,'notes':notes}
+          manifest={'versionCode':version,'apkUrl':f'https://github.com/{repo}/releases/download/{tag}/{apk.name}','sha256':sha,'notes':notes}
           payload={'message':f'IDRM: activar {tag}','content':base64.b64encode((json.dumps(manifest,indent=2)+'\n').encode()).decode(),'sha':oldfile['sha'],'branch':'main'}
           gh('api','--method','PUT',endpoint,'--input','-',data=json.dumps(payload))
           PYPUBLISH
