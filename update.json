@@ -1,6 +1,6 @@
 {
-  "versionCode": 170,
-  "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/V170/IDRM.MIN.ELIMELETH.L.C.apk",
-  "sha256": "35f0a9528ce37487d3a5d16b4845294ed5bcb9f0b57da61cc41e216dcb4827bb",
-  "notes": "¡Paz a vosotros! Nuevo diseño de Santa Biblia, mejoras en apuntes y correcciones del himnario."
+  "versionCode": 172,
+  "apkUrl": "https://github.com/IDRM-MEXICO/IDRM-ANDROID/releases/download/untagged-eb6daae8f43d50aca1f5/IDRM.MIN.ELIMELETH.L.C.apk",
+  "sha256": "f7c8f8a3454dcdcca26ca769c84e2cc512184e3539c938549d54efa26d606274",
+  "notes": "Actualizacion IDRM revision 172."
 }
