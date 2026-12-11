@@ -1,5 +1,9 @@
 name: IDRM - Compilar y publicar
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'actualizaciones/Proyecto_IDRM_Revision_*_Nube.zip'
   workflow_dispatch:
     inputs:
       publicar:
@@ -18,6 +22,50 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Recibir ZIP de actualizacion
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PYZIP'
+          import os, pathlib, re, shutil, stat, subprocess, zipfile
+          root=pathlib.Path.cwd()
+          changed=subprocess.check_output(['git','diff','--name-only','--diff-filter=AM',os.environ['BEFORE'],os.environ['GITHUB_SHA']],text=True).splitlines()
+          candidates=[x for x in changed if re.fullmatch(r'actualizaciones/Proyecto_IDRM_Revision_[0-9]+_Nube\.zip',x)]
+          assert len(candidates)==1, 'Sube exactamente un ZIP nuevo por commit'
+          archive=root/candidates[0]
+          version=int(re.search(r'Revision_([0-9]+)',archive.name).group(1))
+          target=pathlib.Path(os.environ['RUNNER_TEMP'])/'idrm-source'
+          target.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              entries=z.infolist()
+              assert sum(i.file_size for i in entries)<500_000_000, 'ZIP demasiado grande'
+              seen=set()
+              for i in entries:
+                  path=pathlib.PurePosixPath(i.filename)
+                  assert not path.is_absolute() and '..' not in path.parts and '\\' not in i.filename and not stat.S_ISLNK(i.external_attr>>16), 'Ruta ZIP insegura'
+                  if i.is_dir(): continue
+                  assert i.filename not in seen, 'Archivo duplicado'
+                  seen.add(i.filename)
+                  if path.parts[0] not in ('app','gradle') and i.filename not in ('build.gradle','settings.gradle','gradle.properties'): continue
+                  out=target/path
+                  out.parent.mkdir(parents=True,exist_ok=True)
+                  with z.open(i) as src, out.open('wb') as dst: shutil.copyfileobj(src,dst)
+          for name in ('app/build.gradle','app/src/main/AndroidManifest.xml','build.gradle','settings.gradle','gradle.properties'):
+              assert (target/name).is_file(), 'Falta '+name
+          gradle=(target/'app/build.gradle').read_text()
+          assert re.search(r'\bversionCode\s+'+str(version)+r'\b',gradle), 'Version ZIP incorrecta'
+          for name in ('app','gradle','build.gradle','settings.gradle','gradle.properties'):
+              src=target/name; dst=root/name
+              if not src.exists(): continue
+              if dst.is_dir(): shutil.rmtree(dst)
+              elif dst.exists(): dst.unlink()
+              if src.is_dir(): shutil.copytree(src,dst)
+              else: shutil.copy2(src,dst)
+          pathlib.Path(os.environ['RUNNER_TEMP'],'expected-version.txt').write_text(str(version))
+          PYZIP
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -61,6 +109,8 @@ jobs:
           assert [c.lower() for c in certs] == ['5ad8460bd6f88e33775037beda286cbece569f2c8b31523bcd09847324f06e37'], 'Firma incorrecta'
           m=re.search(r"^package: name='mx.idrm.cantos' versionCode='([0-9]+)'", (p/'badging.txt').read_text(), re.M)
           assert m, 'Paquete incorrecto'
+          expected=p/'expected-version.txt'
+          assert not expected.exists() or expected.read_text()==m.group(1), 'Version APK distinta del ZIP'
           pathlib.Path('dist/version.txt').write_text(m.group(1))
           PYVERIFY
       - uses: actions/upload-artifact@v4
@@ -69,7 +119,7 @@ jobs:
           path: dist/
   publicar:
     needs: compilar
-    if: inputs.publicar == true
+    if: github.event_name == 'push' || inputs.publicar == true
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -101,7 +151,12 @@ jobs:
           asset=next(a for a in release['assets'] if a['name']==apk.name)
           assert asset['size']==apk.stat().st_size and asset.get('digest')=='sha256:'+sha, 'Digest de GitHub incorrecto o ausente; release queda borrador'
           gh('release','edit',tag,'--draft=false','--latest')
-          manifest={'versionCode':version,'apkUrl':f'https://github.com/{repo}/releases/download/{tag}/{apk.name}','sha256':sha,'notes':notes}
+          release=json.loads(gh('api',f'repos/{repo}/releases/tags/{tag}'))
+          assert not release['draft'] and not release['prerelease'], 'Release no publicado'
+          asset=next(a for a in release['assets'] if a['name']==apk.name)
+          url=f'https://github.com/{repo}/releases/download/{tag}/{apk.name}'
+          assert asset['browser_download_url'].lower()==url.lower(), 'URL definitiva incorrecta'
+          manifest={'versionCode':version,'apkUrl':url,'sha256':sha,'notes':notes}
           payload={'message':f'IDRM: activar {tag}','content':base64.b64encode((json.dumps(manifest,indent=2)+'\n').encode()).decode(),'sha':oldfile['sha'],'branch':'main'}
           gh('api','--method','PUT',endpoint,'--input','-',data=json.dumps(payload))
           PYPUBLISH
