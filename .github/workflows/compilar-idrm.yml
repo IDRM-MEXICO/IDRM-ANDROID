@@ -97,7 +97,7 @@ jobs:
           apk=pathlib.Path('dist/IDRM.MIN.ELIMELETH.L.C.apk'); sha=hashlib.sha256(apk.read_bytes()).hexdigest()
           notes=f'Actualizacion IDRM revision {version}.'
           gh('release','create',tag,str(apk),'--target',os.environ['GITHUB_SHA'],'--title',tag,'--notes',notes,'--draft')
-          release=json.loads(gh('api',f'repos/{repo}/releases/tags/{tag}'))
+          release=next(r for r in json.loads(gh('api',f'repos/{repo}/releases?per_page=100')) if r['tag_name']==tag)
           asset=next(a for a in release['assets'] if a['name']==apk.name)
           assert asset['size']==apk.stat().st_size and asset.get('digest')=='sha256:'+sha, 'Digest de GitHub incorrecto o ausente; release queda borrador'
           gh('release','edit',tag,'--draft=false','--latest')
